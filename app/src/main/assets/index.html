@@ -6,6 +6,7 @@
 <title>కోన సీమ — Telugu Fonts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="suguna.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+Telugu:wght@100;400&family=NTR&family=Sirivennela&family=Gurajada&display=swap" rel="stylesheet">
 <style>
 /*
@@ -188,6 +189,7 @@ const add=(cat,f,w=400,i=0,label,base,id)=>F.push({id:id||(label?"bh|":"")+`${f}
 const ANU=[["Pallavi Thin","Noto Sans Telugu",200],["Pallavi Medium","Noto Sans Telugu",500],["Pallavi Bold","Noto Sans Telugu",800],["Dharani","Ramabhadra",400],["Bapu Script","NTR",400,{th:.016,sk:-.08,sx:.88,ls:-.09}],["Bapu Bold","NTR",400,{bo:.012}],["Bapu Brush","NTR",400,{bo:.02,sk:-.08}],["Pridhvi","Ponnala",400],["Brahma","Timmana",400],["Anupama Thin","Mallanna",400,{th:.006}],["Anupama Medium","Mallanna",400],["Anupama Bold","Mallanna",400,{bo:.012}],["Anupama Ext. Bold","Mallanna",400,{bo:.022}],["Pragathi","Noto Sans Telugu",900],["Pragathi Special","Baloo Tammudu 2",800],["Pragathi Narrow","Noto Sans Telugu",900,{sx:.72}],["Pragathi Italic","Noto Sans Telugu",900,{sk:-.22}],["Ramana Script","Tenali Ramakrishna",400,{th:.006}],["Ramana Script Med","Tenali Ramakrishna",400,{bo:.006}],["Ramana Brush","Ravi Prakash",400,{sk:-.1}],["Kranthi","Dhurjati",400],["Gowthami Thin","Hind Guntur",300],["Gowthami Medium","Hind Guntur",500],["GowtNarrow","Hind Guntur",400,{sx:.8}],["Gowthami Bold","Hind Guntur",700],["Gowt Ext. Bold","Hind Guntur",700,{bo:.012}],["Gowthami Black","Hind Guntur",700,{bo:.022}],["Ajantha","Lakki Reddy",400],["Jyothi","Peddana",400],["Deepika","Gidugu",400],["Prabhava","Timmana",400,{bo:.006}],["Vasantha","Ramaraja",400],["Udayam","Sree Krushnadevaraya",400],["Priyaanka","Anek Telugu",300],["Priyaanka Bold","Anek Telugu",600],["Praveena","Baloo Tammudu 2",500],["Supriya","Suravaram",400],["Subhadra","Dhurjati",400,{bo:.01,sx:.85}],["Anjali","Chathura",400],["Padmini","Chathura",800],["ChandraScript","Gurajada",400,{th:.006}],["Bhavya","Mandali",400,{bo:.02}],["Preethi","Mandali",400,{bo:.008}],["Amrutha","Sree Krushnadevaraya",400,{bo:.012}],["Saagari","NATS",400,{bo:.01,sx:.85}],["Kusuma","Gidugu",400,{bo:.008}],["Harsha","Ramabhadra",400,{hol:.007}],["Keerthi","Ramabhadra",400,{sx:.9}],["Suchitra","Suranna",400,{bo:.02}],["Hiranya","Ravi Prakash",400,{bo:.006,sk:-.12}],["Veena","Ponnala",400,{sx:.95}],["Sanghavi","Sirivennela",400],["Tejafont","Timmana",400,{sk:-.08}],["Ashwini","Lakki Reddy",400,{bo:.005}],["MeenaScript","Tenali Ramakrishna",400,{th:.004,sk:-.12}],["Maanasa","NTR",400,{th:.015,sk:-.06}],["Srujana","Ramabhadra",400,{bo:.015}],["Anusha","Akaya Telivigala",400,{bo:.01}],["Abhilasha","Mandali",400,{sx:1.15}],["Natyamayuri","Dhurjati",400,{bo:.01}],["Aaradhana","Suranna",400],["Madhubala","Ponnala",400,{bo:.006,sk:-.05}],["Ravali","Mallanna",400,{sx:1.1}],["Vaibhav","Akaya Telivigala",400],["Avanthi","Gurajada",400],["Vasundhara","Ramaraja",400,{bo:.008,sx:.9}],["Sravya","Baloo Tammudu 2",800,{sx:.85}],["BrahmaScript","Sirivennela",400,{bo:.004}],["Reshma","Baloo Tammudu 2",700],["Sowmya","Suravaram",400,{bo:.006}],["Apoorva","Gidugu",400,{sk:-.1}],["Bhargava","Ravi Prakash",400,{sk:-.15}],["Kalaanjali","Ramaraja",400,{sk:-.05}],["Geetha","Anek Telugu",800],["Suneetha","Noto Sans Telugu",700],["Thripura","Chathura",700,{sx:1.2}],["Charitha","Anek Telugu",700,{sx:.9}],["Mohini","Dhurjati",400,{sx:.9}],["Akshara","Gurajada",400,{bo:.01,sk:-.08}],["Rohini","Timmana",400,{sk:-.15}],["Neelima","Baloo Tammudu 2",800],["Sujatha","Anek Telugu",700],["Vikaas","Mandali",400,{th:.004}],["Rachana","Noto Serif Telugu",300],["Rachana Bold","Noto Serif Telugu",500]];
 ANU.forEach(([l,f,w,o],k)=>{add("anu",f,w,0,(k+1)+". "+l,f+(VAR.has(f)?" "+WN[w]:""),"anu"+(k+1));Object.assign(F[F.length-1],o||{})});
 /* Bapu Font: NTR (drawn after Bapu's handwriting) made very thin */
+add("bapu","Bapu Scripting Font",400,0,"Bapu Scripting Font","the Suguna font, unchanged","bapuscript");F[F.length-1].local=1;
 [["Bapu Font Fine",0.011,0,"NTR",0.85,0.06],["Bapu Font",0.016,-0.08,"NTR",0.88,-0.09],["Bapu Font Light",0.011,-0.08,"NTR",0.88,-0.09],["Bapu Font Italic",0.019,-0.14,"NTR",0.9,-0.07],["Bapu Font 2",0.008,0,"Tenali Ramakrishna"],["Bapu Font Wide",0.019,0,"NTR"]].forEach(([l,th,sk,f,sx,ls],k)=>{add("bapu",f,400,0,l,f,"bapu"+(k+1));Object.assign(F[F.length-1],{th,sk},sx?{sx,ls}:{})});
 [["Suravaram","Bhaskara Font"],["Gurajada","Bhaskara Font 2"],["Sree Krushnadevaraya","Bhaskara Font 3"],["Ravi Prakash","Bhaskara Font 4"],["NTR","Bhaskara Font 5"]].forEach(([f,l])=>add("bhaskara",f,400,0,l,f));
 ["NTR","Sirivennela","Gidugu","Timmana","Lakki Reddy","Suravaram","Gurajada","Dhurjati","Peddana","Ponnala","Tenali Ramakrishna","Sree Krushnadevaraya"].forEach(f=>add("cursive",f));
@@ -216,7 +218,7 @@ function flushCSS(){CT=0;const batch=CQ;CQ=[];
   for(let k=0;k<batch.length;k+=16){const part=batch.slice(k,k+16);
     addLink(part.map(p=>p[0]),ok=>{if(ok||part.length===1)part.forEach(p=>p[1]());else part.forEach(([f,r])=>addLink([f],()=>r()))})}}
 function ensureFont(x){
-  if(!x||x.cat==="mine"||!FAM[x.f])return Promise.resolve();
+  if(!x||x.cat==="mine"||x.local||!FAM[x.f])return Promise.resolve();
   if(CSSP[x.f])return CSSP[x.f];
   CSSP[x.f]=new Promise(r=>{CQ.push([x.f,r]);if(!CT)CT=setTimeout(flushCSS,30)});
   return CSSP[x.f];
@@ -231,6 +233,7 @@ let S={...DEF};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S={...DEF,...o}}catch(e){}
 if(!S.bhask){S.liked=["bh|Suravaram|400|0",...(Array.isArray(S.liked)?S.liked:[])];S.cat="bhaskara";S.bhask=1}
 if(S.cat==="script")S.cat="en-hand";
+if(!S.bscript){S.liked=["bapuscript",...(Array.isArray(S.liked)?S.liked:[])];S.cat="bapu";S.bscript=1}
 if(!S.fine){S.liked=["bapu1",...(Array.isArray(S.liked)?S.liked:[])];S.cat="bapu";S.fine=1}
 if(!S.bapuF){S.liked=["bapu1",...(Array.isArray(S.liked)?S.liked:[])];S.cat="bapu";S.bapuF=1}
 if(!S.ntr5){S.liked=["bh|NTR|400|0",...(Array.isArray(S.liked)?S.liked:[])];S.ntr5=1}
