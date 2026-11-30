@@ -2,7 +2,11 @@ name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -17,7 +21,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk KonaseemaFonts.apk
       - uses: actions/upload-artifact@v4
         with:
           name: KonaseemaFonts-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: KonaseemaFonts.apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Konaseema Fonts build ${{ github.run_number }}
+          body: "Download KonaseemaFonts.apk below and open it on your phone to install."
+          files: KonaseemaFonts.apk
+          make_latest: true
