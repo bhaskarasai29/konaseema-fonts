@@ -24,7 +24,7 @@ h1 b{font-weight:100;color:var(--red)}
 h2.sec{font:600 17px/1.3 Inter,sans-serif;margin:30px 0 12px}
 h2.sec small{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
 .sub{color:var(--mute);margin:0 0 20px;max-width:64ch}
-.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 label.lb,.lb{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
 textarea{width:100%;min-height:96px;resize:vertical;font:24px/1.4 "Noto Sans Telugu",Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -45,8 +45,18 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .mini{min-height:36px;font-size:14px;padding:0 10px}
 .fxrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .pick{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--line);scrollbar-width:none}
-.chips button{flex:none}
+.dd{appearance:none;-webkit-appearance:none;min-height:48px;width:100%;padding:0 44px 0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3262f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.catbar{padding:12px;border-bottom:1px solid var(--line)}
+.langs{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:12px}
+.swap{width:52px;height:48px;padding:0;display:grid;place-items:center;border-radius:12px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pane{position:relative;display:flex;flex-direction:column}
+.pane textarea{min-height:150px;flex:1;padding-right:44px}
+.clr{position:absolute;top:6px;right:6px;width:36px;height:36px;min-height:36px;padding:0;border:0;background:none;font-size:22px;color:var(--mute)}
+.out{background:#0a1b15;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:150px}
+#out{font:26px/1.4 "Noto Sans Telugu",Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+#roman{margin:6px 0 0;font-size:15px}
+.outbar{display:flex;justify-content:flex-end;margin-top:8px}
 .list{max-height:min(62vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:0 12px 70px;scroll-behavior:smooth}
 .list h3{position:sticky;top:0;z-index:1;margin:0;padding:12px 4px 8px;background:var(--panel);font:600 14px/1.3 Inter,sans-serif;color:var(--mute)}
 .list h3 small{font-weight:400}
@@ -81,7 +91,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .tag{color:#fff;background:var(--red);border-radius:6px;padding:0 6px;font-size:12px}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
 #msg{min-height:1.5em;color:var(--mute);font-size:14px;margin-bottom:8px}
-@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.panes{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.row .pv{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.list{scroll-behavior:auto}.down svg{transition:none}}
 </style>
@@ -93,9 +103,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 
   <div class="desk">
     <div class="box">
-      <label class="lb" for="txt">Your text</label>
-      <textarea id="txt" spellcheck="false"></textarea>
-      <p class="hint">Press Enter for a new line. Telugu and English both work.</p>
+      <span class="lb">Your text</span>
+      <div class="langs">
+        <select id="src" class="dd" aria-label="Type in"><option value="en">English</option><option value="te">Telugu</option></select>
+        <button type="button" id="swap" class="swap" aria-label="Swap languages"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>
+        <select id="dst" class="dd" aria-label="Show in"><option value="te">Telugu</option><option value="en">English</option></select>
+      </div>
+      <div class="panes">
+        <div class="pane"><textarea id="txt" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Type here… e.g. nenu bagunnanu"></textarea><button type="button" class="clr" id="clr" aria-label="Clear text">×</button></div>
+        <div class="pane out"><div id="out" aria-live="polite"></div><p id="roman" class="hint"></p><div class="outbar"><button type="button" class="mini" id="copy">Copy</button></div></div>
+      </div>
+      <p class="hint">Type Telugu words in English letters and they turn into Telugu as you type. For exact sounds use capitals: A=ఆ, E=ఏ, O=ఓ, T=ట, D=డ, N=ణ, L=ళ, Sh=ష, M=ం.</p>
     </div>
     <div class="box">
       <span class="lb">Colours</span>
@@ -126,7 +144,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
       <input type="file" id="upfile" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
       <p>Add your own font files (.ttf or .otf), such as Anu fonts you've bought. They appear under “My uploaded fonts” and stay on this device.</p>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Jump to section"></div>
+    <div class="catbar"><label class="lb" for="cat">Font style</label><select id="cat" class="dd"></select></div>
     <div class="list" id="list"></div>
     <button class="down" id="down" aria-label="Scroll down the font list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
@@ -171,18 +189,68 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* ---------- state (remembered) ---------- */
 const KEY="konaseema-fonts-v2";
 const PAL=[["White","#ffffff"],["Red","#e3262f"],["Maroon","#8e1b22"],["Saffron","#ff9933"],["Orange","#ff6a1a"],["Gold","#f2c230"],["Yellow","#ffe14d"],["Pink","#ff5fa2"],["Green","#2fbf5b"],["Teal","#19b3a6"],["Blue","#2d7cf6"],["Purple","#8a4dff"],["Black","#000000"]];
-const DEF={text:"కోన సీమ",mode:"word",one:"#ffffff",words:["#ffffff","#e3262f"],multi:["#ffffff","#e3262f"],mtype:"grad",fx:"none",fxc:"#e3262f",bg:"dark",liked:F.filter(x=>x.cat==="cursive").map(x=>x.id)};
+const DEF={text:"కోన సీమ",input:"kOna seema",src:"en",dst:"te",cat:"cursive",mode:"word",one:"#ffffff",words:["#ffffff","#e3262f"],multi:["#ffffff","#e3262f"],mtype:"grad",fx:"none",fxc:"#e3262f",bg:"dark",liked:F.filter(x=>x.cat==="cursive").map(x=>x.id)};
 let S={...DEF};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")S={...DEF,...o}}catch(e){}
 if(!S.bapu){S.liked=["NTR|400|0","Sirivennela|400|0",...(Array.isArray(S.liked)?S.liked:DEF.liked)];S.bapu=1}
 S.liked=(Array.isArray(S.liked)?S.liked:DEF.liked).filter(id=>typeof id==="string"&&(byId[id]||id.startsWith("up|")));
+if(typeof S.input!=="string"){S.input=S.text;S.src="en";S.dst="te"}
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:"#ffffff";
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- elements ---------- */
 const $=id=>document.getElementById(id);
 const txt=$("txt"),colours=$("colours"),fx=$("fx"),fxc=$("fxc"),list=$("list"),grid=$("grid"),msg=$("msg");
-txt.value=S.text;fx.value=S.fx;
+txt.value=S.input;fx.value=S.fx;
+
+/* ---------- English sounds -> Telugu, and Telugu -> English letters ---------- */
+const TV={aa:["ఆ","ా"],A:["ఆ","ా"],ai:["ఐ","ై"],au:["ఔ","ౌ"],ou:["ఔ","ౌ"],a:["అ",""],ee:["ఈ","ీ"],ii:["ఈ","ీ"],I:["ఈ","ీ"],i:["ఇ","ి"],oo:["ఊ","ూ"],uu:["ఊ","ూ"],U:["ఊ","ూ"],u:["ఉ","ు"],E:["ఏ","ే"],e:["ఎ","ె"],O:["ఓ","ో"],o:["ఒ","ొ"],Ru:["ఋ","ృ"]};
+const TC={ksh:"క్ష",kSh:"క్ష",chh:"ఛ",Ch:"ఛ",ch:"చ",c:"చ",kh:"ఖ",k:"క",q:"క",gh:"ఘ",g:"గ",jh:"ఝ",j:"జ",z:"జ",Th:"ఠ",T:"ట",thh:"థ",th:"త",t:"త",Dh:"ఢ",D:"డ",dh:"ధ",d:"ద",N:"ణ",n:"న",ph:"ఫ",f:"ఫ",p:"ప",bh:"భ",b:"బ",m:"మ",y:"య",r:"ర",l:"ల",L:"ళ",v:"వ",w:"వ",Sh:"ష",sh:"శ",S:"శ",s:"స",h:"హ",x:"క్స"};
+const TS={M:"ం",H:"ః"};
+const TKEYS=[...Object.keys(TV),...Object.keys(TC),...Object.keys(TS)].sort((a,b)=>b.length-a.length);
+const NOANU=new Set(["n","m","y","r","l","L","v","w","h","N"]);
+const DICT={nenu:"నేను",nuvvu:"నువ్వు",nuvu:"నువ్వు",nuvve:"నువ్వే",meeru:"మీరు",miru:"మీరు",memu:"మేము",manam:"మనం",ela:"ఎలా",elaa:"ఎలా",unnav:"ఉన్నావ్",unav:"ఉన్నావ్",unnavu:"ఉన్నావు",unnava:"ఉన్నావా",unava:"ఉన్నావా",unnaru:"ఉన్నారు",unnara:"ఉన్నారా",unnanu:"ఉన్నాను",bagunnanu:"బాగున్నాను",bagunanu:"బాగున్నాను",bagunna:"బాగున్నా",bagunnava:"బాగున్నావా",bagunava:"బాగున్నావా",bagunnara:"బాగున్నారా",bagundi:"బాగుంది",baagundi:"బాగుంది",bangaram:"బంగారం",konaseema:"కోనసీమ",kona:"కోన",seema:"సీమ",prema:"ప్రేమ",amma:"అమ్మ",nanna:"నాన్న",akka:"అక్క",anna:"అన్న",chelli:"చెల్లి",thammudu:"తమ్ముడు",tammudu:"తమ్ముడు",ammayi:"అమ్మాయి",abbayi:"అబ్బాయి",bava:"బావ",vadina:"వదిన",babu:"బాబు",papa:"పాప",telugu:"తెలుగు",naa:"నా",na:"నా",nee:"నీ",ni:"నీ",mee:"మీ",ma:"మా",maa:"మా",ee:"ఈ",aa:"ఆ",roju:"రోజు",ivala:"ఈవాళ",ivvala:"ఇవ్వాళ",repu:"రేపు",ninna:"నిన్న",ekkada:"ఎక్కడ",ikkada:"ఇక్కడ",akkada:"అక్కడ",enti:"ఏంటి",enti:"ఏంటి",emi:"ఏమి",em:"ఏం",emaindi:"ఏమైంది",enduku:"ఎందుకు",endhuku:"ఎందుకు",eppudu:"ఎప్పుడు",ippudu:"ఇప్పుడు",appudu:"అప్పుడు",chala:"చాలా",chaala:"చాలా",istam:"ఇష్టం",ishtam:"ఇష్టం",kavali:"కావాలి",vaddu:"వద్దు",ledu:"లేదు",ledhu:"లేదు",undi:"ఉంది",unnadi:"ఉన్నది",vachanu:"వచ్చాను",vachav:"వచ్చావ్",vachava:"వచ్చావా",vasta:"వస్తా",vastanu:"వస్తాను",velta:"వెళ్తా",veltanu:"వెళ్తాను",potanu:"పోతాను",tinnava:"తిన్నావా",thinnava:"తిన్నావా",tinnanu:"తిన్నాను",thinnanu:"తిన్నాను",annam:"అన్నం",cheppu:"చెప్పు",chesanu:"చేశాను",chesava:"చేశావా",sare:"సరే",sari:"సరి",avunu:"అవును",kaadu:"కాదు",kadu:"కాదు",manchi:"మంచి",manchidi:"మంచిది",subhodayam:"శుభోదయం",shubhodayam:"శుభోదయం",subharatri:"శుభరాత్రి",dhanyavadalu:"ధన్యవాదాలు",namaskaram:"నమస్కారం",namaste:"నమస్తే",pelli:"పెళ్లి",puttinaroju:"పుట్టినరోజు",subhakankshalu:"శుభాకాంక్షలు",shubhakankshalu:"శుభాకాంక్షలు",sankranti:"సంక్రాంతి",ugadi:"ఉగాది",deepavali:"దీపావళి",dasara:"దసరా",godavari:"గోదావరి",andhra:"ఆంధ్ర",hyderabad:"హైదరాబాద్",rajahmundry:"రాజమండ్రి",amalapuram:"అమలాపురం",kakinada:"కాకినాడ",ravulapalem:"రావులపాలెం",razole:"రాజోలు",ooru:"ఊరు",uru:"ఊరు",illu:"ఇల్లు",intlo:"ఇంట్లో",vaallu:"వాళ్ళు",vallu:"వాళ్ళు",atanu:"అతను",aame:"ఆమె",ame:"ఆమె",neeku:"నీకు",niku:"నీకు",naaku:"నాకు",naku:"నాకు",meeku:"మీకు",jeevitham:"జీవితం",jeevitam:"జీవితం",kalalu:"కలలు",hrudayam:"హృదయం",manasu:"మనసు",navvu:"నవ్వు",kanneellu:"కన్నీళ్లు",prapancham:"ప్రపంచం",swagatham:"స్వాగతం",swagatam:"స్వాగతం",vandanam:"వందనం",devudu:"దేవుడు",sri:"శ్రీ",srinivasa:"శ్రీనివాస",rama:"రామ",krishna:"కృష్ణ",radha:"రాధ",sita:"సీత",seetha:"సీత",ganesh:"గణేష్",lakshmi:"లక్ష్మి",prasad:"ప్రసాద్",kumar:"కుమార్",reddy:"రెడ్డి",raju:"రాజు",rani:"రాణి",chinni:"చిన్ని",bujji:"బుజ్జి",kanna:"కన్నా",priya:"ప్రియ",sneham:"స్నేహం",snehithudu:"స్నేహితుడు",kosam:"కోసం",tho:"తో",lo:"లో",ki:"కి",ku:"కు",kuda:"కూడా",kooda:"కూడా",inka:"ఇంకా",ante:"అంటే",kani:"కానీ",gani:"గానీ",mari:"మరి",ok:"ఓకే",okay:"ఓకే",happy:"హ్యాపీ",birthday:"బర్త్‌డే",love:"లవ్",you:"యూ",miss:"మిస్",good:"గుడ్",morning:"మార్నింగ్",night:"నైట్",intiki:"ఇంటికి",intlo:"ఇంట్లో",vellali:"వెళ్ళాలి",vellu:"వెళ్ళు",velladam:"వెళ్ళడం",raa:"రా",ra:"రా",po:"పో",randi:"రండి",ramudu:"రాముడు",raamudu:"రాముడు",vaadu:"వాడు",vadu:"వాడు",adi:"అది",idi:"ఇది",evaru:"ఎవరు",evari:"ఎవరి",entha:"ఎంత",inta:"ఇంత",chusa:"చూశా",chusanu:"చూశాను",chudu:"చూడు",cheyyi:"చెయ్యి",matladu:"మాట్లాడు",matladali:"మాట్లాడాలి",maata:"మాట",mata:"మాట",paata:"పాట",pata:"పాట",kotha:"కొత్త",kottha:"కొత్త",patha:"పాత",peru:"పేరు",ninnu:"నిన్ను",nannu:"నన్ను",mimmalni:"మిమ్మల్ని",ammo:"అమ్మో",ayyo:"అయ్యో",baabu:"బాబు"};
+function teWord(w){
+  if(/^[A-Z][a-z]*$/.test(w)||/^[A-Z]{2,}$/.test(w))w=w.toLowerCase();
+  const d=DICT[w.toLowerCase()];if(d&&w===w.toLowerCase())return d;
+  if(/[aeiou]du$/.test(w)&&w===w.toLowerCase())return teWord(w.slice(0,-2))+"డు";
+  const toks=[];let i=0;
+  while(i<w.length){const k=TKEYS.find(k=>w.startsWith(k,i))||TKEYS.find(k=>w.toLowerCase().startsWith(k,i)&&k===k.toLowerCase());
+    if(!k){toks.push({t:"x",s:w[i]});i++;continue}
+    toks.push({t:TV[k]?"v":TC[k]?"c":"s",k});i+=k.length}
+  let o="",pend=false;
+  toks.forEach((t,j)=>{const nx=toks[j+1];
+    if(t.t==="c"){
+      if((t.k==="n"||t.k==="m")&&!pend&&j>0){
+        if(nx&&nx.t==="c"&&!NOANU.has(nx.k)){o+="ం";return}
+        if(!nx&&t.k==="m"){o+="ం";return}
+      }
+      if(pend)o+="్";o+=TC[t.k];pend=true;
+    }else if(t.t==="v"){o+=pend?TV[t.k][1]:TV[t.k][0];pend=false}
+    else if(t.t==="s"){o+=TS[t.k];pend=false}
+    else{if(pend)o+="్";pend=false;o+=t.s}
+  });
+  if(pend)o+="్";
+  return o;
+}
+const toTelugu=s=>s.replace(/[A-Za-z]+/g,teWord);
+const RC={"క":"k","ఖ":"kh","గ":"g","ఘ":"gh","ఙ":"ng","చ":"ch","ఛ":"chh","జ":"j","ఝ":"jh","ఞ":"ny","ట":"t","ఠ":"th","డ":"d","ఢ":"dh","ణ":"n","త":"t","థ":"th","ద":"d","ధ":"dh","న":"n","ప":"p","ఫ":"ph","బ":"b","భ":"bh","మ":"m","య":"y","ర":"r","ఱ":"r","ల":"l","ళ":"l","వ":"v","శ":"sh","ష":"sh","స":"s","హ":"h"};
+const RV={"అ":"a","ఆ":"aa","ఇ":"i","ఈ":"ee","ఉ":"u","ఊ":"oo","ఋ":"ru","ఎ":"e","ఏ":"e","ఐ":"ai","ఒ":"o","ఓ":"o","ఔ":"au"};
+const RS={"ా":"aa","ి":"i","ీ":"ee","ు":"u","ూ":"oo","ృ":"ru","ె":"e","ే":"e","ై":"ai","ొ":"o","ో":"o","ౌ":"au"};
+function toEnglish(s){
+  const c=[...s];let o="";
+  for(let i=0;i<c.length;i++){const ch=c[i],nx=c[i+1];
+    if(RC[ch]){o+=RC[ch];if(RS[nx]){o+=RS[nx];i++}else if(nx==="్"){i++}else if(nx==="‌"||nx==="‍"){}else o+="a"}
+    else if(RV[ch])o+=RV[ch];
+    else if(ch==="ం")o+=RC[nx]&&!"పఫబభమ".includes(nx)?"n":"m";
+    else if(ch==="ః")o+="h";
+    else if(ch>="౦"&&ch<="౯")o+=String(ch.charCodeAt(0)-0x0C66);
+    else if(ch==="‌"||ch==="‍"){}
+    else o+=ch;
+  }
+  return o;
+}
+const convert=(t,src,dst)=>src==="en"&&dst==="te"?toTelugu(t):src==="te"&&dst==="en"?toEnglish(t):t;
 
 /* ---------- colour UI ---------- */
 function swatches(cur,onPick){
@@ -255,8 +323,10 @@ function draw(x){
 let pvs=[];
 function buildList(){
   const cats=CATS.filter(([c])=>F.some(x=>x.cat===c));
-  $("chips").innerHTML=cats.map(([c,l],k)=>`<button type="button" data-jump="${c}" aria-pressed="${k===0}">${l}</button>`).join("");
-  list.innerHTML=cats.map(([c,l,note])=>`<section id="sec-${c}"><h3>${l} <small>· ${F.filter(x=>x.cat===c).length} fonts · ${note}</small></h3><ul>`+
+  if(!cats.some(([c])=>c===S.cat))S.cat=cats.some(([c])=>c==="cursive")?"cursive":cats[0][0];
+  $("cat").innerHTML=cats.map(([c,l])=>`<option value="${c}">${l} (${F.filter(x=>x.cat===c).length})</option>`).join("");
+  $("cat").value=S.cat;
+  list.innerHTML=cats.map(([c,l,note])=>`<section id="sec-${c}"${c===S.cat?"":" hidden"}><h3>${l} <small>· ${F.filter(x=>x.cat===c).length} fonts · ${note}</small></h3><ul>`+
     F.filter(x=>x.cat===c).map(x=>`<li class="row" data-id="${esc(x.id)}"><button type="button" class="like" aria-label="Like ${esc(x.n)}" aria-pressed="false">♥</button><div><div class="nm">${esc(x.n)}${x.tag?` <span class="tag">· ${x.tag}</span>`:""}${x.bad?' <span class="warn">· no Unicode Telugu letters</span>':""}</div><div class="pv" style="font-family:'${x.f}','Gurajada',serif;font-weight:${x.w};font-style:${x.i?"italic":"normal"}"></div>${x.cat==="mine"?`<button type="button" class="mini del">Delete</button>`:""}</div></li>`).join("")+`</ul></section>`).join("");
   pvs=[...list.querySelectorAll(".pv")];
 }
@@ -272,12 +342,10 @@ list.addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;
   if(e.target.closest(".del")){removeUpload(id);return}
   S.liked=S.liked.includes(id)?S.liked.filter(v=>v!==id):F.filter(x=>x.id===id||S.liked.includes(x.id)).map(x=>x.id);
   persist();syncList();buildGrid()});
-$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const s=$("sec-"+b.dataset.jump);list.scrollTo({top:s.offsetTop-list.offsetTop+0,behavior:"smooth"})});
+$("cat").addEventListener("change",()=>{S.cat=$("cat").value;persist();list.querySelectorAll("section").forEach(sec=>sec.hidden=sec.id!=="sec-"+S.cat);list.scrollTo({top:0,behavior:"auto"});down.classList.remove("up")});
 const down=$("down");
 const atEnd=()=>list.scrollTop+list.clientHeight>=list.scrollHeight-8;
-list.addEventListener("scroll",()=>{const e=atEnd();down.classList.toggle("up",e);down.setAttribute("aria-label",e?"Back to top of font list":"Scroll down the font list");
-  let cur=null;CATS.forEach(([c])=>{const el=$("sec-"+c);if(el&&(cur===null||el.offsetTop-list.offsetTop<=list.scrollTop+40))cur=c});
-  document.querySelectorAll("[data-jump]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.jump===cur)))},{passive:true});
+list.addEventListener("scroll",()=>{const e=atEnd();down.classList.toggle("up",e);down.setAttribute("aria-label",e?"Back to top of font list":"Scroll down the font list")},{passive:true});
 down.addEventListener("click",()=>{if(atEnd())list.scrollTo({top:0});else list.scrollBy({top:list.clientHeight*0.8})});
 
 /* ---------- your fonts grid ---------- */
@@ -310,7 +378,21 @@ grid.addEventListener("click",e=>{const card=e.target.closest(".card");if(!card)
 /* ---------- changes ---------- */
 let tmr=0;
 function changed(rebuild){persist();if(rebuild){buildColours();buildFx()}clearTimeout(tmr);tmr=setTimeout(repaint,120)}
-txt.addEventListener("input",()=>{S.text=txt.value;syncList();changed(S.mode==="word")});
+const out=$("out"),roman=$("roman"),src=$("src"),dst=$("dst");
+function setText(){
+  S.text=convert(S.input,S.src,S.dst);
+  out.textContent=S.text||"";out.lang=S.dst;
+  roman.textContent=S.dst==="te"&&S.text.trim()?toEnglish(S.text):"";
+  src.value=S.src;dst.value=S.dst;
+}
+function textChanged(){setText();syncList();changed(S.mode==="word")}
+txt.addEventListener("input",()=>{S.input=txt.value;textChanged()});
+src.addEventListener("change",()=>{S.src=src.value;textChanged()});
+dst.addEventListener("change",()=>{S.dst=dst.value;textChanged()});
+$("swap").addEventListener("click",()=>{const t=S.text;[S.src,S.dst]=[S.dst,S.src];S.input=t;txt.value=t;textChanged()});
+$("clr").addEventListener("click",()=>{S.input="";txt.value="";textChanged();txt.focus()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.text);msg.textContent="Copied."}catch(e){msg.textContent="Couldn't copy here. Long-press the Telugu text to copy it."}});
+setText();
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.mode;changed(true)}));
 fx.addEventListener("change",()=>{S.fx=fx.value;changed(true)});
 function setBg(){grid.className="grid g-"+S.bg;document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===S.bg)))}
@@ -361,6 +443,7 @@ async function addFiles(files){
     try{const buf=await file.arrayBuffer();const rec={id,name,buf};await register(rec);await tx("readwrite",st=>st.put(rec));S.liked.unshift(id);added++}
     catch(e){failed.push(file.name)}
   }
+  if(added)S.cat="mine";
   reindex();persist();buildList();syncList();buildGrid();
   const bad=F.filter(x=>x.cat==="mine"&&x.bad).length;
   msg.textContent=(added?`Added ${added} font${added>1?"s":""}.`:"")+(failed.length?` Couldn't read: ${failed.join(", ")}.`:"")+(bad?" Fonts marked “no Unicode Telugu letters” are older-style fonts and can't show typed Telugu.":"");
