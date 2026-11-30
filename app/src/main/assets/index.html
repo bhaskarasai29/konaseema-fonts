@@ -47,6 +47,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .pick{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .dd{appearance:none;-webkit-appearance:none;min-height:48px;width:100%;padding:0 44px 0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3262f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
 .catbar{padding:12px;border-bottom:1px solid var(--line)}
+.cats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cbox{padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.cbox.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cbox .lb{margin-bottom:6px}
+.cbox .dd{background-color:var(--panel)}
+@media(max-width:520px){.cats{grid-template-columns:minmax(0,1fr)}}
 .sbox{display:flex;gap:10px;align-items:center;margin-top:10px}
 .sbox input{flex:1;min-height:44px;font:16px Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 14px}
 .sbox .hint{margin:0;white-space:nowrap}
@@ -148,7 +154,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
       <input type="file" id="upfile" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
       <p>Add your own font files (.ttf or .otf), such as Anu fonts you've bought. They appear under “My uploaded fonts” and stay on this device.</p>
     </div>
-    <div class="catbar"><label class="lb" for="cat">Font style</label><select id="cat" class="dd"></select>
+    <div class="catbar"><div class="cats">
+        <div class="cbox" id="boxTe"><label class="lb" for="catTe">తెలుగు Telugu fonts</label><select id="catTe" class="dd"></select></div>
+        <div class="cbox" id="boxEn"><label class="lb" for="catEn">English fonts</label><select id="catEn" class="dd"></select></div>
+      </div>
       <div class="sbox"><input id="q" type="search" placeholder="Search all fonts by name…" aria-label="Search fonts" autocomplete="off" autocapitalize="off" spellcheck="false"><span id="qn" class="hint"></span></div></div>
     <div class="list" id="list"></div>
     <button class="down" id="down" aria-label="Scroll down the font list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -357,15 +366,18 @@ function applyFilter(){
   list.querySelectorAll("section").forEach(sec=>{
     if(!q){sec.hidden=sec.id!=="sec-"+S.cat;sec.querySelectorAll(".row").forEach(r=>r.hidden=false);return}
     let any=false;sec.querySelectorAll(".row").forEach(r=>{const m=(byId[r.dataset.id]?.n||"").toLowerCase().includes(q);r.hidden=!m;if(m)any=true});sec.hidden=!any});
-  $("cat").disabled=!!q;
+  $("catTe").disabled=$("catEn").disabled=!!q;
   const n=q?list.querySelectorAll(".row:not([hidden])").length:0;
   $("qn").textContent=q?(n?`${n} found`:"No fonts found"):"";
 }
 function buildList(){
   const cats=CATS.filter(([c])=>F.some(x=>x.cat===c));
   if(!cats.some(([c])=>c===S.cat))S.cat=cats[0][0];
-  $("cat").innerHTML=cats.map(([c,l])=>`<option value="${c}">${l} (${F.filter(x=>x.cat===c).length})</option>`).join("");
-  $("cat").value=S.cat;
+  const opt=([c,l])=>`<option value="${c}">${l.replace(/^English /,"").replace(/^./,m=>m.toUpperCase())} (${F.filter(x=>x.cat===c).length})</option>`;
+  const te=cats.filter(([c])=>!c.startsWith("en-")),en=cats.filter(([c])=>c.startsWith("en-"));
+  $("catTe").innerHTML=`<option value="" disabled>Choose Telugu style…</option>`+te.map(opt).join("");
+  $("catEn").innerHTML=`<option value="" disabled>Choose English style…</option>`+en.map(opt).join("");
+  syncCats();
   list.innerHTML=cats.map(([c,l,note])=>`<section id="sec-${c}"${c===S.cat?"":" hidden"}><h3>${l} <small>· ${F.filter(x=>x.cat===c).length} fonts · ${note}</small></h3><ul>`+
     F.filter(x=>x.cat===c).map(x=>`<li class="row" data-id="${esc(x.id)}"><button type="button" class="like" aria-label="Like ${esc(x.n)}" aria-pressed="false">♥</button><div><div class="nm">${x.base?`<b style="color:var(--ink);font-size:15px">${esc(x.n)}</b> · based on ${esc(x.base)}`:esc(x.n)}${x.tag?` <span class="tag">· ${x.tag}</span>`:""}${x.bad?' <span class="warn">· no Unicode Telugu letters</span>':""}</div><div class="pv"${x.lat?' data-lat="1"':""} style="font-family:'${x.f}','Gurajada',serif;font-weight:${x.w};font-style:${x.i?"italic":"normal"}"></div>${x.cat==="mine"?`<button type="button" class="mini del">Delete</button>`:""}</div></li>`).join("")+`</ul></section>`).join("");
   pvs=[...list.querySelectorAll(".pv")];
@@ -384,7 +396,10 @@ list.addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;
   if(e.target.closest(".del")){removeUpload(id);return}
   S.liked=S.liked.includes(id)?S.liked.filter(v=>v!==id):F.filter(x=>x.id===id||S.liked.includes(x.id)).map(x=>x.id);
   persist();syncList();buildGrid()});
-$("cat").addEventListener("change",()=>{S.cat=$("cat").value;persist();applyFilter();list.scrollTo({top:0,behavior:"auto"});down.classList.remove("up")});
+function syncCats(){const isEn=S.cat.startsWith("en-");
+  $("catTe").value=isEn?"":S.cat;$("catEn").value=isEn?S.cat:"";
+  $("boxTe").classList.toggle("on",!isEn);$("boxEn").classList.toggle("on",isEn)}
+["catTe","catEn"].forEach(id=>$(id).addEventListener("change",()=>{if(!$(id).value)return;S.cat=$(id).value;persist();syncCats();applyFilter();list.scrollTo({top:0,behavior:"auto"});down.classList.remove("up")}));
 $("q").addEventListener("input",()=>{applyFilter();list.scrollTo({top:0,behavior:"auto"})});
 const down=$("down");
 const atEnd=()=>list.scrollTop+list.clientHeight>=list.scrollHeight-8;
